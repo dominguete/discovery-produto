@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #EDEDED; border-radius: 2px; }
+
+.pbar-fill { transition: width 0.4s ease; }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.toast-enter { animation: toastIn 0.2s ease forwards; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid #EDEDED;
+  border-top-color: #FFC205;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes flashYellow {
+  0%,100% { color: rgba(255,255,255,0.2); }
+  50%      { color: #FFC205; }
+}
+.flash { animation: flashYellow 1.4s ease; }
+
+.c-swatch { transition: transform 0.12s, border-color 0.12s; }
+.c-swatch:hover:not(.c-swatch-selected) { transform: scale(1.1); }
+.c-swatch-selected { transform: scale(1.2) !important; }
